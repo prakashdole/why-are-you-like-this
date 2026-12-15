@@ -171,8 +171,15 @@ export function Modal({ open, onClose, title, tone = 'paper', size = 'md', foote
   );
 }
 
-/** Custom speech-bubble tooltip. Hover (short delay) or keyboard focus (instant). */
-export function Tooltip({ content, side = 'top', delay = 250, className, children }) {
+const TIP_ALIGN = {
+  center: { bubble: 'left-1/2 -translate-x-1/2', tail: 'left-1/2 -translate-x-1/2' },
+  start: { bubble: 'left-0', tail: 'left-4' },
+  end: { bubble: 'right-0', tail: 'right-4' },
+};
+
+/** Custom speech-bubble tooltip. Hover (short delay) or keyboard focus (instant). `align="end"` near the right edge. */
+export function Tooltip({ content, side = 'top', align = 'center', delay = 250, className, children }) {
+  const pos = TIP_ALIGN[align] ?? TIP_ALIGN.center;
   const [open, setOpen] = useState(false);
   const timer = useRef(0);
   const id = useId();
@@ -205,17 +212,15 @@ export function Tooltip({ content, side = 'top', delay = 250, className, childre
             exit={{ opacity: 0, scale: 0.85 }}
             transition={{ type: 'spring', stiffness: 500, damping: 26 }}
             className={cx(
-              'pointer-events-none absolute left-1/2 z-[95] w-max max-w-[15rem] -translate-x-1/2 rounded-xl border-3 border-ink bg-ink px-3 py-2 text-center text-sm font-bold leading-snug text-paper',
+              'pointer-events-none absolute z-[95] w-max max-w-[15rem] rounded-xl border-3 border-ink bg-ink px-3 py-2 text-center text-sm font-bold normal-case leading-snug tracking-normal text-paper',
+              pos.bubble,
               side === 'top' ? 'bottom-full mb-3' : 'top-full mt-3',
             )}
           >
             {content}
             <span
               aria-hidden
-              className={cx(
-                'absolute left-1/2 size-3 -translate-x-1/2 rotate-45 bg-ink',
-                side === 'top' ? '-bottom-2' : '-top-2',
-              )}
+              className={cx('absolute size-3 rotate-45 bg-ink', pos.tail, side === 'top' ? '-bottom-2' : '-top-2')}
             />
           </motion.span>
         )}
