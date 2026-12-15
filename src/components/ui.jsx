@@ -21,6 +21,7 @@ export const BG = {
 };
 
 const SHADOW = { none: '', sm: 'shadow-toon-sm', md: 'shadow-toon', lg: 'shadow-toon-lg' };
+const DARK_TONES = new Set(['ink', 'night', 'grape']);
 
 const BTN_SIZE = {
   sm: 'px-3.5 py-2 text-sm gap-1.5',
@@ -344,7 +345,9 @@ export function PageShell({ title, kicker, tone = 'paper', className, children }
         <span className="hidden font-hand text-xl sm:inline">you are here. unfortunately.</span>
       </div>
       <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20">
-        {kicker && <p className="mb-2 font-hand text-2xl leading-none text-grape">{kicker}</p>}
+        {kicker && (
+          <p className={cx('mb-2 font-hand text-2xl leading-none', DARK_TONES.has(tone) ? 'text-lemon' : 'text-grape')}>{kicker}</p>
+        )}
         <h1 className="chaos-tilt origin-left font-display text-5xl font-extrabold leading-[0.92] tracking-tight sm:text-7xl">{title}</h1>
         <div className="mt-10">{children}</div>
       </div>

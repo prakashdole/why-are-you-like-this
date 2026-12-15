@@ -90,7 +90,7 @@ export default function CookieBanner() {
   const [prefs, setPrefs] = useState({ chip: true, oat: false, track: false, fortune: false });
 
   useEffect(() => {
-    const t = setTimeout(() => setView('main'), 1200);
+    const t = setTimeout(() => setView('main'), 2200);
     return () => clearTimeout(t);
   }, []);
 
@@ -141,7 +141,7 @@ export default function CookieBanner() {
           animate={{ y: 0, rotate: 0, opacity: 1 }}
           exit={{ y: 180, rotate: 8, opacity: 0, transition: { duration: 0.3 } }}
           transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-          className="fixed inset-x-3 bottom-3 z-50 rounded-blob border-3 border-ink bg-paper p-4 text-ink shadow-toon-lg sm:inset-x-auto sm:left-5 sm:bottom-5 sm:w-[26rem] sm:p-5"
+          className="fixed inset-x-3 bottom-3 z-50 rounded-blob border-3 border-ink bg-paper p-4 text-ink shadow-toon-lg sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[26rem] sm:p-5"
         >
           <button
             type="button"

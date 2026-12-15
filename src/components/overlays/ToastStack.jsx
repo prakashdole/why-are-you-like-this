@@ -19,7 +19,7 @@ export default function ToastStack() {
       className="pointer-events-none fixed inset-x-3 top-20 z-[90] flex flex-col items-end gap-3 sm:inset-x-auto sm:right-5 sm:w-[22rem]"
     >
       <AnimatePresence initial={false}>
-        {toasts.map((t) => {
+        {toasts.map((t, i) => {
           const tone = TONE[t.tone] ?? TONE.info;
           const Icon = t.icon ?? tone.icon;
           return (
@@ -32,6 +32,8 @@ export default function ToastStack() {
               transition={{ type: 'spring', stiffness: 420, damping: 24 }}
               className={cx(
                 'pointer-events-auto flex w-full items-start gap-3 rounded-blob-sm border-3 border-ink p-3 text-ink shadow-toon',
+                // Phones: only the newest two, so the page stays readable.
+                i < toasts.length - 2 && 'max-sm:hidden',
                 tone.bg,
               )}
             >

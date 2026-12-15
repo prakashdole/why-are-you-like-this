@@ -151,7 +151,8 @@ function SecretsChip({ onDone, className }) {
         onDone?.();
       }}
       className={cx(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-3 border-ink bg-lilac px-3 py-1.5 text-sm font-extrabold text-ink shadow-toon-sm transition-transform hover:-rotate-3',
+        // No display class here: callers decide (hidden sm:inline-flex / inline-flex sm:hidden).
+        'items-center gap-1.5 whitespace-nowrap rounded-full border-3 border-ink bg-lilac px-3 py-1.5 text-sm font-extrabold text-ink shadow-toon-sm transition-transform hover:-rotate-3',
         className,
       )}
     >
@@ -316,7 +317,7 @@ export default function Navbar() {
                 ))}
               </ul>
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <SecretsChip onDone={() => setMenuOpen(false)} className="sm:hidden" />
+                <SecretsChip onDone={() => setMenuOpen(false)} className="inline-flex sm:hidden" />
                 <Btn tone="lemon" size="sm" icon={Crown} onClick={openPremium}>
                   Go Premium
                 </Btn>

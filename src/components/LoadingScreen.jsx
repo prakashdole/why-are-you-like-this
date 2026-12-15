@@ -278,7 +278,7 @@ export default function LoadingScreen() {
           </AnimatePresence>
         </div>
 
-        <p className="mt-6 max-w-sm text-sm text-ink-soft">We value your patience. Unfortunately, we cannot return it.</p>
+        <p className="mt-6 max-w-sm text-balance text-sm text-ink-soft">We value your patience. Unfortunately, we cannot return it.</p>
 
         <Btn tone="paper" size="sm" icon={FastForward} className="mt-5" onClick={skip} disabled={phase !== 'loading'}>
           Skip intro
