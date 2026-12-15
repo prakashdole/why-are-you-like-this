@@ -302,7 +302,7 @@ export default function Navbar() {
               transition={{ type: 'spring', stiffness: 420, damping: 30 }}
               className="absolute inset-x-0 top-full border-b-3 border-ink bg-paper px-4 pb-5 pt-3 lg:hidden"
             >
-              <ul className="grid gap-2 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {order.map((id) => (
                   <li key={id}>
                     <button
@@ -311,7 +311,7 @@ export default function Navbar() {
                       className="flex w-full items-baseline justify-between gap-3 rounded-blob-sm border-3 border-ink bg-paper px-4 py-3 text-left font-display text-lg font-extrabold shadow-toon-sm"
                     >
                       {LINK_BY_ID[id].label}
-                      <span className="truncate font-hand text-lg font-normal text-ink-soft">{LINK_BY_ID[id].tip}</span>
+                      <span className="min-w-0 truncate font-hand text-lg font-normal text-ink-soft">{LINK_BY_ID[id].tip}</span>
                     </button>
                   </li>
                 ))}

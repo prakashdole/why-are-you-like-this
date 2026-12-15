@@ -1,16 +1,39 @@
-# React + Vite
+# WHY ARE YOU LIKE THIS?
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+"Making simple things unnecessarily complicated since 2026."
 
-Currently, two official plugins are available:
+A rage-bait comedy website: it looks like a premium SaaS product, and every interaction is a ridiculous UX decision. Every joke is harmless and reversible. It collects nothing, and makes no network calls beyond its own dev server.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
+Needs Node 20.19+ or 22.12+.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+Open http://127.0.0.1:5173. For a production build: `npm run build`, then `npm run preview` (http://127.0.0.1:4173).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Sound is off by default. Use the speaker button in the top bar to turn it on.
+
+## What is inside
+
+- Loading screen with the "HUSS HUSS HUSS" assistant, and a "Skip intro" button that plays an intro anyway.
+- Hero with a CLICK ME button that dodges the mouse until it gets tired.
+- The Impossible Login, Settings From Hell (plus Brainrot Settings), and a feedback form whose submit button says "Make It Worse".
+- An honest cookie banner, a Washington vs Ezhuthachan identity check, and a premium plan that sells nothing.
+- 16 easter eggs. The "Secrets" counter in the top bar opens the Task Manager, which lists hints for all of them.
+- "Replay" (top bar or footer) resets everything and starts again from the loading screen.
+
+## Stack
+
+React 19, Vite 8, Tailwind CSS 4, Framer Motion, lucide-react. Fonts are bundled from npm (Bricolage Grotesque, Caveat, Comic Neue), so the site runs offline. All illustrations are inline SVG and every sound is generated with Web Audio, so there are no image or audio files.
+
+## Where things live
+
+- `src/lib/chaos.jsx`: the shared store (settings, notifications, reactions, easter eggs, page routes, reset).
+- `src/lib/config.js`: section ids, languages, default settings, the easter-egg list.
+- `src/components/ui.jsx`: the shared cartoon building blocks (buttons, cards, modals, tooltips, sliders).
+- `src/sections/`: the page sections. `src/pages/`: About, Contact and the Forbidden Tab.
+- `src/components/memes/` and `src/components/overlays/`: the penguin, the 67s, reaction cards and the grin.

@@ -75,6 +75,8 @@
   color-scheme: light;
 }
 
+/* Element defaults live in the base layer so Tailwind utilities (e.g. outline-none) can override them. */
+@layer base {
 html {
   overflow-x: clip;
   scroll-behavior: smooth;
@@ -113,6 +115,7 @@ h1, h2, h3, h4 {
 :focus-visible {
   outline: 3px solid var(--color-grape);
   outline-offset: 3px;
+}
 }
 
 /* ---- Chaos consumers: add these classes, the brainrot sliders do the rest ---- */
