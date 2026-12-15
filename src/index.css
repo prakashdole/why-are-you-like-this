@@ -1,0 +1,180 @@
+/* Design system: "premium SaaS drawn by a cartoonist".
+ * Flat cream paper, ink outlines, hard offset shadows, high-chroma flat fills.
+ * No glass, no glows, no gradient text. Every colour/font comes from these tokens. */
+@import "tailwindcss";
+
+@theme {
+  --color-paper: oklch(97.5% 0.018 85);
+  --color-paper-2: oklch(94% 0.032 85);
+  --color-ink: oklch(22% 0.035 275);
+  --color-ink-soft: oklch(42% 0.035 275);
+  --color-tomato: oklch(68% 0.19 33);
+  --color-lemon: oklch(91% 0.15 100);
+  --color-mint: oklch(86% 0.11 168);
+  --color-lilac: oklch(81% 0.1 300);
+  --color-sky: oklch(83% 0.09 235);
+  --color-bubble: oklch(84% 0.1 355);
+  --color-grape: oklch(46% 0.17 295);
+  --color-night: oklch(24% 0.05 275);
+
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat Variable", "Bradley Hand", cursive;
+  --font-comic: "Comic Neue", "Comic Sans MS", cursive;
+
+  /* "Brightness" setting drives this (it adjusts corners, obviously). */
+  --radius-blob: calc(var(--chaos-radius, 22) * 1px);
+  --radius-blob-sm: calc(var(--chaos-radius, 22) * 0.55px);
+
+  --shadow-toon-sm: 2px 2px 0 0 var(--color-ink);
+  --shadow-toon: 4px 4px 0 0 var(--color-ink);
+  --shadow-toon-md: 6px 6px 0 0 var(--color-ink);
+  --shadow-toon-lg: 8px 8px 0 0 var(--color-ink);
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-wiggle: wiggle 1.4s ease-in-out infinite;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-spin-slow: spin-slow 12s linear infinite;
+  --animate-shake: shake 0.45s ease-in-out;
+  --animate-blink: blink 4s ease-in-out infinite;
+
+  @keyframes wiggle {
+    0%, 100% { rotate: -3deg; }
+    50% { rotate: 3deg; }
+  }
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+  }
+  @keyframes spin-slow {
+    to { rotate: 360deg; }
+  }
+  @keyframes shake {
+    0%, 100% { translate: 0 0; }
+    20% { translate: -6px 2px; }
+    40% { translate: 5px -3px; }
+    60% { translate: -4px 3px; }
+    80% { translate: 3px -2px; }
+  }
+  @keyframes blink {
+    0%, 92%, 100% { scale: 1 1; }
+    95% { scale: 1 0.1; }
+  }
+}
+
+/* Runtime knobs. ChaosProvider rewrites these from the settings + brainrot sliders. */
+:root {
+  --chaos-radius: 23;
+  --tilt: 4deg;
+  --sense: 0;
+  --aura-scale: 1;
+  --dot-size: 2.4px;
+  --marquee-duration: 28s;
+  color-scheme: light;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  background-color: var(--color-paper);
+}
+
+body {
+  overflow-x: clip;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  /* "Maximum delusion" slider changes the dot size. Naturally. */
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--color-ink) 11%, transparent) var(--dot-size),
+    transparent calc(var(--dot-size) + 0.5px)
+  );
+  background-size: 26px 26px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-style: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-lemon);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-grape);
+  outline-offset: 3px;
+}
+
+/* ---- Chaos consumers: add these classes, the brainrot sliders do the rest ---- */
+.chaos-tilt { rotate: var(--tilt); transition: rotate 0.35s var(--ease-spring); }
+.common-sense { opacity: var(--sense); transition: opacity 0.3s; }
+.aura-scale { scale: var(--aura-scale); transition: scale 0.35s var(--ease-spring); }
+.marquee-track { animation: marquee var(--marquee-duration) linear infinite; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Dark mode, implemented with total commitment: exactly one element changes. */
+.dark-target { transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+[data-dark-one="true"] .dark-target {
+  background-color: var(--color-night) !important;
+  color: var(--color-paper) !important;
+  border-color: var(--color-night) !important;
+}
+
+/* ---- Cartoon range input (used by <Slider>) ---- */
+.toon-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  border-radius: 999px;
+  border: 3px solid var(--color-ink);
+  background: linear-gradient(
+    to right,
+    var(--range-fill, var(--color-lemon)) 0 var(--range-pct, 50%),
+    var(--color-paper) var(--range-pct, 50%) 100%
+  );
+  box-shadow: var(--shadow-toon-sm);
+  cursor: pointer;
+}
+.toon-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--color-paper);
+  border: 3px solid var(--color-ink);
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+  transition: transform 0.15s var(--ease-spring);
+}
+.toon-range:active::-webkit-slider-thumb { transform: scale(1.2) rotate(-12deg); }
+.toon-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-paper);
+  border: 3px solid var(--color-ink);
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+}
+.toon-range:focus-visible { outline: 3px solid var(--color-grape); outline-offset: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
