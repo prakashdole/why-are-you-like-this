@@ -1,6 +1,7 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { FastForward } from 'lucide-react';
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'framer-motion';
+import { FastForward, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import loadingMusic from '../assets/huss-huss-huss.mp3';
 import { useChaos } from '../lib/chaos.jsx';
 import { Btn, Sticker } from './ui.jsx';
 
@@ -161,11 +162,15 @@ function IntroCard() {
 }
 
 export default function LoadingScreen() {
-  const { finishBoot, play } = useChaos();
+  const { finishBoot } = useChaos();
   const calm = useReducedMotion();
+  const isPresent = useIsPresent();
   const [t, setT] = useState(0);
   const [phase, setPhase] = useState('loading'); // loading -> skipping -> intro
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const music = useRef(null);
   const timers = useRef([]);
+  const musicActive = isPresent && phase === 'loading';
 
   // Scripted progress. Reduced motion squeezes the same script into ~2 s.
   useEffect(() => {
@@ -191,12 +196,23 @@ export default function LoadingScreen() {
   }, [phase, calm, finishBoot]);
 
   useEffect(() => {
-    if (phase !== 'loading') return undefined;
-    const id = setInterval(() => play('huss'), 1250);
-    return () => clearInterval(id);
-  }, [phase, play]);
+    if (!musicActive) return undefined;
+    const audio = music.current;
+    // Browsers may require a click before playing audible media.
+    audio.play().catch(() => {});
+    return () => audio.pause();
+  }, [musicActive]);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const toggleMusic = () => {
+    const audio = music.current;
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    } else {
+      audio.pause();
+    }
+  };
 
   const skip = () => {
     setPhase('skipping');
@@ -218,6 +234,13 @@ export default function LoadingScreen() {
       exit={{ y: '-100%', transition: { duration: calm ? 0.15 : 0.7, ease: [0.7, 0, 0.3, 1] } }}
       className="fixed inset-0 z-[100] overflow-hidden border-b-3 border-ink bg-paper text-ink"
     >
+      <audio
+        ref={music}
+        src={loadingMusic}
+        preload="auto"
+        onPlay={() => setMusicPlaying(true)}
+        onPause={() => setMusicPlaying(false)}
+      />
       <div className="mx-auto flex h-full max-w-xl flex-col items-center justify-center px-5 text-center">
         <p className="font-display text-sm font-extrabold uppercase tracking-tight">Why are you like this?</p>
 
@@ -280,9 +303,21 @@ export default function LoadingScreen() {
 
         <p className="mt-6 max-w-sm text-balance text-sm text-ink-soft">We value your patience. Unfortunately, we cannot return it.</p>
 
-        <Btn tone="paper" size="sm" icon={FastForward} className="mt-5" onClick={skip} disabled={phase !== 'loading'}>
-          Skip intro
-        </Btn>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Btn tone="paper" size="sm" icon={FastForward} onClick={skip} disabled={phase !== 'loading'}>
+            Skip intro
+          </Btn>
+          <Btn
+            tone="paper"
+            size="sm"
+            icon={musicPlaying ? Volume2 : VolumeX}
+            onClick={toggleMusic}
+            disabled={!musicActive}
+            sound={null}
+          >
+            {musicPlaying ? 'Pause music' : 'Play music'}
+          </Btn>
+        </div>
       </div>
 
       <AnimatePresence>{phase === 'intro' && <IntroCard />}</AnimatePresence>
