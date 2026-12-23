@@ -321,7 +321,7 @@ export default function Navbar() {
                 <Btn tone="lemon" size="sm" icon={Crown} onClick={openPremium}>
                   Go Premium
                 </Btn>
-                <Btn tone="paper" size="sm" icon={sound ? Volume2 : VolumeX} onClick={toggleSound} translate={false}>
+                <Btn tone="paper" size="sm" icon={sound ? Volume2 : VolumeX} onClick={toggleSound} sound={null} translate={false}>
                   {sound ? 'Sound: on (brave)' : 'Sound: off (recommended)'}
                 </Btn>
                 <Btn tone="paper" size="sm" icon={RotateCcw} onClick={reset}>

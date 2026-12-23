@@ -1,5 +1,4 @@
-// Tiny WebAudio synth: every sound is generated, so there are no audio files to break.
-// Only called through useChaos().play(), which is a no-op while sound is OFF (the default).
+// Tiny Web Audio synth for the site's sound effects.
 let ctx;
 
 function audio() {
@@ -7,7 +6,11 @@ function audio() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
   ctx ??= new AC();
-  if (ctx.state === 'suspended') ctx.resume();
+  if (ctx.state === 'suspended') {
+    // Discard effects blocked before the first interaction so they don't all play later.
+    if (navigator.userActivation?.hasBeenActive === false) return null;
+    ctx.resume().catch(() => {});
+  }
   return ctx;
 }
 

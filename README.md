@@ -15,7 +15,7 @@ npm run dev
 
 Open http://127.0.0.1:5173. For a production build: `npm run build`, then `npm run preview` (http://127.0.0.1:4173).
 
-The loading screen plays a short [HUSS HUSS HUSS Phonk clip](https://www.myinstants.com/en/instant/huss-huss-huss-phonk-96368/) when autoplay is available. If your browser blocks it, select **Play music** on the loading screen. Site sound effects are off by default and can be enabled with the speaker button in the top bar.
+The loading screen plays three [HUSS exhales](https://husshussai.com/guides/huss-huss-huss-sound-and-templates) without music. If the browser blocks autoplay, tap or click the loading screen to play the clip. Site sound effects are on by default. Use the speaker button in the top bar to turn them off or back on.
 
 ## What is inside
 
@@ -28,7 +28,7 @@ The loading screen plays a short [HUSS HUSS HUSS Phonk clip](https://www.myinsta
 
 ## Stack
 
-React 19, Vite 8, Tailwind CSS 4, Framer Motion, lucide-react. Fonts are bundled from npm (Bricolage Grotesque, Caveat, Comic Neue), so the site runs offline. Illustrations are inline SVG, the loading music is a bundled MP3, and site sound effects are generated with Web Audio.
+React 19, Vite 8, Tailwind CSS 4, Framer Motion, lucide-react. Fonts are bundled from npm (Bricolage Grotesque, Caveat, Comic Neue), so the site runs offline. Illustrations are inline SVG, the loading sound is a bundled MP3, and site sound effects are generated with Web Audio.
 
 ## Where things live
 

@@ -20,7 +20,7 @@ export function ChaosProvider({ children, onReset }) {
   const [booted, setBooted] = useState(false);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [brainrot, setBrainrotState] = useState(DEFAULT_BRAINROT);
-  const [sound, setSoundState] = useState(false);
+  const [sound, setSoundState] = useState(true);
   const [eggs, setEggs] = useState({});
   const [flags, setFlags] = useState({});
   const [toasts, setToasts] = useState([]);
@@ -28,7 +28,7 @@ export function ChaosProvider({ children, onReset }) {
   const [grinState, setGrinState] = useState(null);
   const [route, setRoute] = useState(readRoute);
 
-  const soundRef = useRef(false);
+  const soundRef = useRef(sound);
   const eggsRef = useRef({});
   const timers = useRef(new Set());
   const reactTimer = useRef(0);

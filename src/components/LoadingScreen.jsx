@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'framer-motion';
 import { FastForward, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import loadingMusic from '../assets/huss-huss-huss.mp3';
+import hussSound from '../assets/huss-huss-huss.mp3';
 import { useChaos } from '../lib/chaos.jsx';
 import { Btn, Sticker } from './ui.jsx';
 
@@ -167,10 +167,11 @@ export default function LoadingScreen() {
   const isPresent = useIsPresent();
   const [t, setT] = useState(0);
   const [phase, setPhase] = useState('loading'); // loading -> skipping -> intro
-  const [musicPlaying, setMusicPlaying] = useState(false);
-  const music = useRef(null);
+  const [soundPlaying, setSoundPlaying] = useState(false);
+  const introAudio = useRef(null);
+  const retryOnClick = useRef(false);
   const timers = useRef([]);
-  const musicActive = isPresent && phase === 'loading';
+  const soundActive = isPresent && phase === 'loading';
 
   // Scripted progress. Reduced motion squeezes the same script into ~2 s.
   useEffect(() => {
@@ -196,17 +197,24 @@ export default function LoadingScreen() {
   }, [phase, calm, finishBoot]);
 
   useEffect(() => {
-    if (!musicActive) return undefined;
-    const audio = music.current;
-    // Browsers may require a click before playing audible media.
-    audio.play().catch(() => {});
-    return () => audio.pause();
-  }, [musicActive]);
+    if (!soundActive) return undefined;
+    const audio = introAudio.current;
+    let active = true;
+    audio.play().catch((error) => {
+      if (active && error.name === 'NotAllowedError') retryOnClick.current = true;
+    });
+    return () => {
+      active = false;
+      retryOnClick.current = false;
+      audio.pause();
+    };
+  }, [soundActive]);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  const toggleMusic = () => {
-    const audio = music.current;
+  const toggleSound = () => {
+    retryOnClick.current = false;
+    const audio = introAudio.current;
     if (audio.paused) {
       audio.play().catch(() => {});
     } else {
@@ -230,16 +238,19 @@ export default function LoadingScreen() {
   return (
     <motion.div
       aria-label="Loading"
+      onClick={(event) => {
+        if (soundActive && retryOnClick.current && !event.target.closest('button')) toggleSound();
+      }}
       initial={{ y: 0 }}
       exit={{ y: '-100%', transition: { duration: calm ? 0.15 : 0.7, ease: [0.7, 0, 0.3, 1] } }}
       className="fixed inset-0 z-[100] overflow-hidden border-b-3 border-ink bg-paper text-ink"
     >
       <audio
-        ref={music}
-        src={loadingMusic}
+        ref={introAudio}
+        src={hussSound}
         preload="auto"
-        onPlay={() => setMusicPlaying(true)}
-        onPause={() => setMusicPlaying(false)}
+        onPlay={() => setSoundPlaying(true)}
+        onPause={() => setSoundPlaying(false)}
       />
       <div className="mx-auto flex h-full max-w-xl flex-col items-center justify-center px-5 text-center">
         <p className="font-display text-sm font-extrabold uppercase tracking-tight">Why are you like this?</p>
@@ -304,18 +315,18 @@ export default function LoadingScreen() {
         <p className="mt-6 max-w-sm text-balance text-sm text-ink-soft">We value your patience. Unfortunately, we cannot return it.</p>
 
         <div className="mt-5 flex flex-wrap justify-center gap-3">
-          <Btn tone="paper" size="sm" icon={FastForward} onClick={skip} disabled={phase !== 'loading'}>
+          <Btn tone="paper" size="sm" icon={FastForward} onClick={skip} disabled={phase !== 'loading'} sound={null}>
             Skip intro
           </Btn>
           <Btn
             tone="paper"
             size="sm"
-            icon={musicPlaying ? Volume2 : VolumeX}
-            onClick={toggleMusic}
-            disabled={!musicActive}
+            icon={soundPlaying ? Volume2 : VolumeX}
+            onClick={toggleSound}
+            disabled={!soundActive}
             sound={null}
           >
-            {musicPlaying ? 'Pause music' : 'Play music'}
+            {soundPlaying ? 'Pause sound' : 'Play sound'}
           </Btn>
         </div>
       </div>
