@@ -15,7 +15,7 @@ npm run dev
 
 Open http://127.0.0.1:5173. For a production build: `npm run build`, then `npm run preview` (http://127.0.0.1:4173).
 
-The loading screen plays three [HUSS exhales](https://husshussai.com/guides/huss-huss-huss-sound-and-templates) without music. If the browser blocks autoplay, tap or click the loading screen to play the clip. Site sound effects are on by default. Use the speaker button in the top bar to turn them off or back on.
+The loading screen plays the bundled HUSS HUSS HUSS clip. If the browser blocks autoplay, tap or click the loading screen to play the clip. Site sound effects are on by default. Use the speaker button in the top bar to turn them off or back on.
 
 ## What is inside
 
